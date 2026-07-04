@@ -1,0 +1,238 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --card-soft: #1f2937;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #f97316;
+  --accent-2: #fb923c;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  color: var(--text);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+
+.page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  position: relative;
+  z-index: 10;
+}
+
+.narrow-shell { max-width: 720px; }
+
+.hero-card,
+.panel,
+.stat-card,
+.table-card,
+.auth-card,
+.summary-card,
+.confirm-card,
+.recommend-card,
+.banner,
+.empty-card {
+  background: rgba(17, 24, 39, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+}
+
+.hero-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent-2);
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+}
+
+.hero-card h1, .panel h2, .auth-card h1 { margin: 0 0 10px; }
+.hero-copy { max-width: 720px; color: var(--muted); line-height: 1.6; }
+.hero-links { display: flex; flex-direction: column; gap: 10px; min-width: 200px; }
+.hero-links a, .inline-link {
+  padding: 12px 16px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  background: rgba(249, 115, 22, 0.1);
+}
+
+.panel, .auth-card { padding: 24px; }
+.panel + .panel { margin-top: 20px; }
+.section-heading { margin: 0 0 16px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.section-heading p { margin: 4px 0 0; color: var(--muted); }
+
+.badge-row, .progress-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.badge, .progress-chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+}
+.progress-chip.active { background: rgba(249, 115, 22, 0.18); border-color: rgba(249, 115, 22, 0.4); }
+.progress-chip.done { background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.3); }
+.badge.accent { background: rgba(249, 115, 22, 0.18); border-color: rgba(249, 115, 22, 0.4); }
+.badge.ok { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.4); }
+.badge.warn { background: rgba(234, 179, 8, 0.18); border-color: rgba(234, 179, 8, 0.4); }
+
+.grid-two, .grid-three, .stats-grid { display: grid; gap: 16px; }
+.grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0; }
+
+.field, .filter-group { display: flex; flex-direction: column; gap: 8px; }
+.field label, .filter-group label { font-weight: 600; }
+.field input, .field select, .field textarea, .filter-group input, .filter-group select {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #0b1220;
+  color: var(--text);
+  padding: 12px 14px;
+}
+.field small { color: var(--muted); }
+
+.button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.button, .button-secondary, .button-danger {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.button:hover, .button-secondary:hover, .button-danger:hover { transform: translateY(-1px); }
+.button { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; }
+.button-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+.button-danger { background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.menu-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+}
+.menu-card table, .bill-table, .orders-table { width: 100%; border-collapse: collapse; }
+.menu-card th, .menu-card td, .bill-table th, .bill-table td, .orders-table th, .orders-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.menu-card th, .bill-table th, .orders-table th { color: #fdba74; font-weight: 700; }
+
+.banner {
+  padding: 14px 16px;
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+.banner.success { border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); }
+.banner.error { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.1); }
+.banner.info { border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.12); }
+
+.summary-card, .recommend-card, .confirm-card, .table-card, .empty-card, .stat-card {
+  padding: 18px;
+}
+.summary-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; color: var(--muted); }
+.bill-table .total-row td { font-weight: 700; color: #fdba74; }
+
+.stat-card h3 { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; }
+.stat-card p { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.filters-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0 18px; }
+.helper-text, .muted { color: var(--muted); }
+
+.auth-card { margin-top: 80px; }
+.auth-card p { color: var(--muted); line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .hero-card, .grid-two, .grid-three, .menu-grid, .stats-grid, .filters-row, .summary-meta {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+  .hero-card { padding: 22px; }
+}
+
+/* Subtle Pizza-themed Gutter Murals */
+.gutter-murals {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.mural-left, .mural-right {
+  position: absolute;
+  color: #f5d061; /* light mustard yellow */
+  opacity: 0.3; /* 30% opacity / 70% transparency, perfect for subtle background contrast */
+  transition: opacity 0.3s ease;
+}
+
+.mural-left.mural-1 {
+  top: 10%;
+  left: 1.5vw;
+  width: 270px;
+  height: 270px;
+}
+.mural-left.mural-2 {
+  top: 42%;
+  left: 0.5vw;
+  width: 240px;
+  height: 240px;
+}
+.mural-left.mural-3 {
+  top: 72%;
+  left: 2vw;
+  width: 210px;
+  height: 210px;
+}
+
+.mural-right.mural-1 {
+  top: 15%;
+  right: 1.5vw;
+  width: 270px;
+  height: 270px;
+}
+.mural-right.mural-2 {
+  top: 48%;
+  right: 0.5vw;
+  width: 240px;
+  height: 240px;
+}
+.mural-right.mural-3 {
+  top: 78%;
+  right: 2vw;
+  width: 255px;
+  height: 255px;
+}
+
+/* Hide on screens where gutters are narrow/unnecessary */
+@media (max-width: 1300px) {
+  .gutter-murals {
+    display: none;
+  }
+}

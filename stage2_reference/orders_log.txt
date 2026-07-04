@@ -1,0 +1,7 @@
+Timestamp|Customer|Phone|Cart Details|Qty|Subtotal|Discount|GST|Total|Payment
+2026-06-29 23:05:47|Ash|9786758675|Chicago Deep Dish (Thin Crust crust, Extra Cheese, Jalapenos) x1 | Pepperoni Classic (Thin Crust crust, Sun-Dried Tomatoes, Sweet Corn) x1|2|1222.00|0.00|219.96|1441.96|Card
+
+2026-06-29 23:07:07|hghg|9786756475|Chicago Deep Dish (Thick Crust crust, Jalapenos, Sun-Dried Tomatoes) x1 | Chicago Deep Dish (Whole Wheat crust, Jalapenos, Sun-Dried Tomatoes) x1|2|1232.00|0.00|221.76|1453.76|Cash
+
+2026-06-29 23:14:10|Asxdasd|9785948393|Pepperoni Classic (Thin Crust crust, Jalapenos, Sun-Dried Tomatoes) x2 | BBQ Chicken (Thick Crust crust, Black Olives, Sun-Dried Tomatoes) x1 | Farm House (Thin Crust crust, Extra Cheese, Sun-Dried Tomatoes, Sweet Corn) x1 | Farm House (Multigrain crust, Green Peppers, Jalapenos) x1 | BBQ Chicken (Multigrain crust, Button Mushrooms, Sweet Corn) x1|6|3735.00|373.50|605.07|3966.57|UPI
+
