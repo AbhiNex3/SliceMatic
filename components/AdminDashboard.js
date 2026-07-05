@@ -34,6 +34,7 @@ export default function AdminDashboard() {
   const [session, setSession] = useState(null);
   const [orders, setOrders] = useState([]);
   const [lineItems, setLineItems] = useState([]);
+  const [funnelLogs, setFunnelLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [filters, setFilters] = useState({ paymentMode: "All", startDate: "", endDate: "" });
@@ -51,6 +52,10 @@ export default function AdminDashboard() {
         const mockOrders = getMockOrders();
         setOrders(mockOrders);
         setLineItems(flattenMockLineItems(mockOrders));
+        
+        const localLogs = JSON.parse(localStorage.getItem("slicematic_validation_logs") || "[]");
+        setFunnelLogs(localLogs.filter(log => log.event_type === "funnel_step"));
+        
         setLoading(false);
         return;
       }
@@ -93,8 +98,15 @@ export default function AdminDashboard() {
         return;
       }
 
+      const { data: funnelData, error: funnelError } = await supabase
+        .from("validation_logs")
+        .select("id, event_type, message, created_at")
+        .eq("event_type", "funnel_step")
+        .order("created_at", { ascending: true });
+
       setOrders(ordersData || []);
       setLineItems(lineData || []);
+      setFunnelLogs(funnelData || []);
       setLoading(false);
     }
 
@@ -111,6 +123,76 @@ export default function AdminDashboard() {
     [lineItems, filteredOrderIds]
   );
   const metrics = useMemo(() => buildDashboardMetrics(filteredOrders, filteredLineItems), [filteredOrders, filteredLineItems]);
+
+  const funnelMetrics = useMemo(() => {
+    const funnelSteps = ["Customer", "Menu", "Bill", "Payment", "Done"];
+    const parsedEvents = funnelLogs.map(log => {
+      try {
+        return {
+          ...log,
+          data: JSON.parse(log.message)
+        };
+      } catch {
+        return null;
+      }
+    }).filter(Boolean);
+
+    const sessionSteps = {};
+    parsedEvents.forEach(evt => {
+      const { sessionId, stepName } = evt.data;
+      if (!sessionId || !stepName) return;
+      if (!sessionSteps[sessionId]) {
+        sessionSteps[sessionId] = new Set();
+      }
+      sessionSteps[sessionId].add(stepName);
+    });
+
+    const stepCounts = {
+      Customer: 0,
+      Menu: 0,
+      Bill: 0,
+      Payment: 0,
+      Done: 0
+    };
+
+    Object.values(sessionSteps).forEach(stepsSet => {
+      funnelSteps.forEach(stepName => {
+        if (stepsSet.has(stepName)) {
+          stepCounts[stepName]++;
+        }
+      });
+    });
+
+    return funnelSteps.map((stepName, index) => {
+      const count = stepCounts[stepName] || 0;
+      const baseCount = stepCounts["Customer"] || 0;
+      
+      const overallConversion = baseCount > 0 ? ((count / baseCount) * 100).toFixed(1) : "0.0";
+
+      let stepToStepConversion = "100.0";
+      let dropOffRate = "0.0";
+      if (index > 0) {
+        const prevStepName = funnelSteps[index - 1];
+        const prevCount = stepCounts[prevStepName] || 0;
+        if (prevCount > 0) {
+          const rate = (count / prevCount) * 100;
+          stepToStepConversion = rate.toFixed(1);
+          dropOffRate = (100 - rate).toFixed(1);
+        } else {
+          stepToStepConversion = "0.0";
+          dropOffRate = "100.0";
+        }
+      }
+
+      return {
+        stepName,
+        count,
+        overallConversion,
+        stepToStepConversion,
+        dropOffRate
+      };
+    });
+  }, [funnelLogs]);
 
   async function handleLogout() {
     const supabase = getSupabaseBrowserClient();
@@ -299,6 +381,66 @@ export default function AdminDashboard() {
               <h3>Busiest hour</h3>
               <p>{metrics.busiestHour}</p>
             </article>
+          </div>
+
+          <div className="table-card" style={{ marginTop: 24, padding: "20px" }}>
+            <h3>Stepwise Funnel Analytics</h3>
+            <p className="muted" style={{ marginBottom: 20 }}>
+              Tracks unique user sessions progressing through the customer checkout stages. Helps identify drop-off bottlenecks in the funnel.
+            </p>
+
+            {/* Funnel Visualisation */}
+            <div style={{ display: "flex", flexDirection: "row", gap: "12px", flexWrap: "wrap", marginBottom: "28px" }}>
+              {funnelMetrics.map((fm, idx) => (
+                <div key={idx} style={{ flex: 1, minWidth: "160px", background: "rgba(255, 255, 255, 0.02)", border: "1px solid var(--border)", borderRadius: "12px", padding: "16px", position: "relative" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                    <span style={{ fontSize: "0.85rem", fontWeight: "600", textTransform: "uppercase", color: "var(--accent)" }}>{fm.stepName}</span>
+                    <span style={{ fontSize: "0.8rem", background: "rgba(255, 255, 255, 0.08)", padding: "2px 6px", borderRadius: "4px" }}>Stage {idx + 1}</span>
+                  </div>
+                  <div style={{ fontSize: "1.8rem", fontWeight: "700", marginBottom: "6px" }}>
+                    {fm.count} <span style={{ fontSize: "0.9rem", fontWeight: "normal", color: "#64748b" }}>sessions</span>
+                  </div>
+                  {/* Progress Bar */}
+                  <div style={{ height: "6px", width: "100%", background: "rgba(255, 255, 255, 0.05)", borderRadius: "3px", overflow: "hidden", marginBottom: "8px" }}>
+                    <div style={{ height: "100%", width: `${fm.overallConversion}%`, background: "var(--accent)", transition: "width 0.5s ease-in-out" }}></div>
+                  </div>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8rem", color: "#94a3b8" }}>
+                    <span>Conversion: {fm.overallConversion}%</span>
+                    {idx > 0 && <span style={{ color: "#ef4444" }}>-{fm.dropOffRate}% drop</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Funnel Metrics Table */}
+            <div style={{ overflowX: "auto" }}>
+              <table className="orders-table">
+                <thead>
+                  <tr>
+                    <th>Funnel Stage</th>
+                    <th>Unique Sessions</th>
+                    <th>Step-to-Step Conversion</th>
+                    <th>Overall Conversion</th>
+                    <th>Drop-off Rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {funnelMetrics.map((fm, idx) => (
+                    <tr key={idx}>
+                      <td style={{ fontWeight: "600" }}>{idx + 1}. {fm.stepName}</td>
+                      <td>{fm.count}</td>
+                      <td style={{ color: fm.stepToStepConversion === "100.0" && idx === 0 ? "inherit" : "var(--accent)" }}>
+                        {fm.stepToStepConversion}%
+                      </td>
+                      <td>{fm.overallConversion}%</td>
+                      <td style={{ color: parseFloat(fm.dropOffRate) > 0 ? "#ef4444" : "inherit" }}>
+                        {parseFloat(fm.dropOffRate) > 0 ? `${fm.dropOffRate}%` : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="table-card">

@@ -383,6 +383,22 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
   const [cardDetails, setCardDetails] = useState({ name: "", number: "", expiry: "", cvv: "" });
   const [cardErrors, setCardErrors] = useState({});
   const [cardSuccessMsg, setCardSuccessMsg] = useState("");
+  const [sessionId, setSessionId] = useState("");
+
+  useEffect(() => {
+    let sId = sessionStorage.getItem("slicematic_funnel_session_id");
+    if (!sId) {
+      sId = typeof window !== "undefined" && window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : Math.random().toString(36).substring(2, 15);
+      sessionStorage.setItem("slicematic_funnel_session_id", sId);
+    }
+    setSessionId(sId);
+  }, []);
+
+  useEffect(() => {
+    if (!sessionId) return;
+    const stepName = steps[step - 1] || `Step ${step}`;
+    logValidationEvent("funnel_step", JSON.stringify({ sessionId, stepName }));
+  }, [step, sessionId]);
 
   const menu = useMemo(() => groupMenuItems(menuItems), [menuItems]);
 
