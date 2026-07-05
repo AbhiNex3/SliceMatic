@@ -1,6 +1,12 @@
-# SliceMatic Stage 3 — Full-Stack App + Live Demo
+# SliceMatic — Full-Stack App + Live Demo
 
 This repository upgrades the Stage 2 Gradio MVP into a Stage 3 full-stack submission aligned to the PizzaFlow brief: a Vercel-hosted customer ordering UI, Supabase-backed data model and admin dashboard, plus an OpenRouter-powered AI recommendation feature. The project preserves all Stage 2 business rules: name and phone validation, quantity limits, 10% discount for quantity `>= 5`, GST at 18% after discount, valid payment modes (`Cash`, `Card`, `UPI`), and an itemised order summary. [Source](https://www.genspark.ai/api/files/s/hSnyPnYr)
+
+## Team
+AbhiNex3
+Ashwin-ap
+jaidev12
+Singhal-Akshat
 
 ## Stage 3 Requirements Covered
 
