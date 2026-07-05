@@ -6,7 +6,7 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="page-shell narrow-shell">
+    <main id="main-content" className="page-shell narrow-shell">
       <LoginForm />
     </main>
   );

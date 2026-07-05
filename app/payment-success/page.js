@@ -1,6 +1,6 @@
 export default function PaymentSuccessPage() {
   return (
-    <main className="page-shell" style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "85vh", padding: "20px" }}>
+    <main id="main-content" className="page-shell" style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "85vh", padding: "20px" }}>
       <div className="summary-card" style={{ maxWidth: "480px", width: "100%", textAlign: "center", padding: "40px 30px", background: "rgba(15, 23, 42, 0.8)", border: "1px solid var(--border)", borderRadius: "16px", boxShadow: "0 8px 32px rgba(0,0,0,0.4)" }}>
         
         {/* Glowing Circle Accent & Tick mark */}

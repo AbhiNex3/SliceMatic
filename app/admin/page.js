@@ -6,7 +6,7 @@ export const metadata = {
 
 export default function AdminPage() {
   return (
-    <main className="page-shell">
+    <main id="main-content" className="page-shell">
       <AdminDashboard />
     </main>
   );

@@ -94,6 +94,7 @@ const PizzaCarousel = () => {
 
       <button
         type="button"
+        aria-label="Previous pizza slide"
         onClick={() => setActiveIndex((prev) => (prev - 1 + images.length) % images.length)}
         style={{
           position: "absolute",
@@ -117,6 +118,7 @@ const PizzaCarousel = () => {
       </button>
       <button
         type="button"
+        aria-label="Next pizza slide"
         onClick={() => setActiveIndex((prev) => (prev + 1) % images.length)}
         style={{
           position: "absolute",
@@ -152,6 +154,7 @@ const PizzaCarousel = () => {
           <button
             key={idx}
             type="button"
+            aria-label={`Go to pizza slide ${idx + 1}`}
             onClick={() => setActiveIndex(idx)}
             style={{
               width: "8px",
@@ -166,6 +169,7 @@ const PizzaCarousel = () => {
           />
         ))}
       </div>
+
     </div>
   );
 };
@@ -768,15 +772,16 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
           <div className="summary-card">
             <h3>Step 1 · Customer intake</h3>
             <div className="field">
-              <label>Name</label>
-              <input value={customer.name} onChange={(e) => setCustomer((prev) => ({ ...prev, name: e.target.value }))} placeholder="Alphabets and spaces only" />
+              <label htmlFor="customer-name">Name</label>
+              <input id="customer-name" value={customer.name} onChange={(e) => setCustomer((prev) => ({ ...prev, name: e.target.value }))} placeholder="Alphabets and spaces only" />
               <small>Must be 2–40 characters. Spaces-only input is rejected.</small>
             </div>
             <div className="field">
-              <label>Phone number</label>
-              <input value={customer.phone} onChange={(e) => setCustomer((prev) => ({ ...prev, phone: e.target.value }))} placeholder="10-digit Indian mobile number" />
+              <label htmlFor="customer-phone">Phone number</label>
+              <input id="customer-phone" value={customer.phone} onChange={(e) => setCustomer((prev) => ({ ...prev, phone: e.target.value }))} placeholder="10-digit Indian mobile number" />
               <small>Must start with 6, 7, 8, or 9.</small>
             </div>
+
             <div className="button-row">
               <button className="button" onClick={handleCustomerContinue} disabled={isFetchingRecommendation}>
                 {isFetchingRecommendation ? "Generating suggestion..." : "Continue to menu"}
@@ -806,46 +811,47 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
 
               <div className="grid-two">
                 <div className="field">
-                  <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <label htmlFor="base-index" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--accent)" }}>
                       <path d="M12 22V8" /><path d="M12 8c-1.5-1.5-3-1-3-1s.5 2.5 3 3" /><path d="M12 8c1.5-1.5 3-1 3-1s-.5 2.5-3 3" />
                     </svg>
                     Base item number
                   </label>
-                  <input value={selection.baseIndex} onChange={(e) => setSelection((prev) => ({ ...prev, baseIndex: e.target.value }))} placeholder="Example: 1" />
+                  <input id="base-index" value={selection.baseIndex} onChange={(e) => setSelection((prev) => ({ ...prev, baseIndex: e.target.value }))} placeholder="Example: 1" />
                 </div>
                 <div className="field">
-                  <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <label htmlFor="pizza-index" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--accent)" }}>
                       <path d="M12 21L3 6.5C3.5 5.5 5 4.5 7.5 4.5C10 4.5 12 5 12 5C12 5 14 4.5 16.5 4.5C19 4.5 20.5 5.5 21 6.5L12 21Z" /><path d="M4 7.5C7.5 6.5 12 7 12 7C12 7 16.5 6.5 20 7.5" />
                     </svg>
                     Pizza item number
                   </label>
-                  <input value={selection.pizzaIndex} onChange={(e) => {
+                  <input id="pizza-index" value={selection.pizzaIndex} onChange={(e) => {
                     setSelection((prev) => ({ ...prev, pizzaIndex: e.target.value }));
                     setErrors((prev) => ({ ...prev, pizzaIndex: null }));
                   }} placeholder="Example: 3" />
                   {errors.pizzaIndex && <span className="field-error" style={{ color: "lightyellow", fontSize: "12px", marginTop: "4px", display: "block" }}>{errors.pizzaIndex}</span>}
                 </div>
                 <div className="field">
-                  <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <label htmlFor="topping-text" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--accent)" }}>
                       <path d="M5 12a7 7 0 0 1 14 0c0 1-1 2-3 2h-8c-2 0-3-1-3-2z" /><path d="M10 14v4a2 2 0 0 0 4 0v-4" />
                     </svg>
                     Topping item numbers
                   </label>
-                  <input value={selection.toppingText} onChange={(e) => setSelection((prev) => ({ ...prev, toppingText: e.target.value }))} placeholder="Optional. Example: 1, 4, 5" />
+                  <input id="topping-text" value={selection.toppingText} onChange={(e) => setSelection((prev) => ({ ...prev, toppingText: e.target.value }))} placeholder="Optional. Example: 1, 4, 5" />
                 </div>
                 <div className="field">
-                  <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <label htmlFor="quantity" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--accent)" }}>
                       <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
                     </svg>
                     Quantity
                   </label>
-                  <input value={selection.quantity} onChange={(e) => setSelection((prev) => ({ ...prev, quantity: e.target.value }))} placeholder="1 to 10" />
+                  <input id="quantity" value={selection.quantity} onChange={(e) => setSelection((prev) => ({ ...prev, quantity: e.target.value }))} placeholder="1 to 10" />
                 </div>
               </div>
+
 
               <div className="button-row" style={{ marginBottom: 20 }}>
                 <button className="button-secondary" onClick={handleAddToCart}>Add to cart</button>
@@ -975,13 +981,14 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
         <div className="summary-card">
           <h3>Step 4 · Payment and persistence</h3>
           <div className="field">
-            <label>Payment mode</label>
-            <select value={paymentMode} onChange={(e) => setPaymentMode(e.target.value)}>
+            <label htmlFor="payment-mode">Payment mode</label>
+            <select id="payment-mode" value={paymentMode} onChange={(e) => setPaymentMode(e.target.value)}>
               <option value="Cash">Cash</option>
               <option value="Card">Card</option>
               <option value="UPI">UPI</option>
             </select>
           </div>
+
 
           {paymentMode === "UPI" && (
             <div style={{ textAlign: "center", margin: "20px 0", padding: "16px", background: "rgba(255, 255, 255, 0.03)", border: "1px dashed var(--border)", borderRadius: "8px" }}>
@@ -1014,8 +1021,9 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
               <h4 style={{ margin: "0 0 16px 0", fontSize: "1.1rem", color: "var(--accent)" }}>Credit/Debit Card Details</h4>
               
               <div className="field" style={{ marginBottom: "12px" }}>
-                <label>Cardholder Name</label>
+                <label htmlFor="card-name">Cardholder Name</label>
                 <input 
+                  id="card-name"
                   type="text" 
                   value={cardDetails.name} 
                   onChange={(e) => setCardDetails(prev => ({ ...prev, name: e.target.value }))} 
@@ -1025,8 +1033,9 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
               </div>
 
               <div className="field" style={{ marginBottom: "12px" }}>
-                <label>Card Number (16 Digits)</label>
+                <label htmlFor="card-number">Card Number (16 Digits)</label>
                 <input 
+                  id="card-number"
                   type="text" 
                   maxLength="16"
                   value={cardDetails.number} 
@@ -1038,8 +1047,9 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "16px" }}>
                 <div className="field">
-                  <label>Expiry Date (MM/YY)</label>
+                  <label htmlFor="card-expiry">Expiry Date (MM/YY)</label>
                   <input 
+                    id="card-expiry"
                     type="text" 
                     maxLength="5"
                     value={cardDetails.expiry} 
@@ -1053,8 +1063,9 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
                   {cardErrors.expiry && <small style={{ color: "lightyellow" }}>{cardErrors.expiry}</small>}
                 </div>
                 <div className="field">
-                  <label>CVV (3 Digits)</label>
+                  <label htmlFor="card-cvv">CVV (3 Digits)</label>
                   <input 
+                    id="card-cvv"
                     type="password" 
                     maxLength="3"
                     value={cardDetails.cvv} 
@@ -1064,6 +1075,7 @@ export default function OrderingFlow({ initialMenuItems, menuSource }) {
                   {cardErrors.cvv && <small style={{ color: "lightyellow" }}>{cardErrors.cvv}</small>}
                 </div>
               </div>
+
 
               <button 
                 type="button" 

@@ -9,6 +9,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <div className="gutter-murals">
           {/* Left Gutter: Pizza Slice, Cheese, Tomato */}
           <div className="mural-left mural-1" title="Pizza slice outline">

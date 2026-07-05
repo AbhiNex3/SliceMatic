@@ -5,7 +5,7 @@ export default async function HomePage() {
   const { data: menuItems, source } = await fetchMenuItems();
 
   return (
-    <main className="page-shell">
+    <main id="main-content" className="page-shell">
       <section className="hero-card">
         <div>
           <p className="eyebrow">PizzaFlow</p>

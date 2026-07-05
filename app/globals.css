@@ -236,3 +236,27 @@ button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     display: none;
   }
 }
+
+/* Keyboard accessibility - focus outline style */
+*:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  background: var(--accent);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  z-index: 1000;
+  transition: top 0.2s ease;
+  font-weight: bold;
+}
+.skip-link:focus-visible {
+  top: 20px;
+}
+
